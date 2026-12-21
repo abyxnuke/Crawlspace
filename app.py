@@ -3,7 +3,7 @@ import requests, os, time
 from datetime import datetime, timezone
 
 app = Flask(__name__, static_folder='static')
-HEADERS = {'User-Agent': 'Crawlspace research dashboard contact admin@example.com', 'Accept': 'application/json'}
+HEADERS = {'User-Agent': 'Crawlspace/1.0 (Abyxnuke7002@gmail.com)', 'Accept': 'application/json'}
 
 @app.get('/')
 def home():
@@ -30,7 +30,7 @@ def market():
 @app.get('/api/sec')
 def sec():
     try:
-        r = requests.get('https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&count=25&output=atom', headers={'User-Agent':'Crawlspace Research contact admin@example.com','Accept':'application/atom+xml'}, timeout=10)
+        r = requests.get('https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&count=25&output=atom', headers={'User-Agent':'Crawlspace/1.0 (Abyxnuke7002@gmail.com)','Accept':'application/atom+xml'}, timeout=10)
         r.raise_for_status()
         import xml.etree.ElementTree as ET
         root = ET.fromstring(r.text); ns={'a':'http://www.w3.org/2005/Atom'}; items=[]
